@@ -156,7 +156,7 @@ class CustomToolbar(loader: ClassLoader, preferences: SharedPreferences) :
                 setClassName(Utils.application.packageName, archivedClass.name)
             }
         }
-            private fun createLockedIntent(homeActivity: Activity): Intent? {
+           private fun createLockedIntent(homeActivity: Activity): Intent? {
         val names = listOf(
             "LockedConversationsActivity",
             "LockedChatsActivity",
@@ -172,6 +172,7 @@ class CustomToolbar(loader: ClassLoader, preferences: SharedPreferences) :
             }.getOrNull() ?: continue
             return Intent().apply {
                 setClassName(Utils.application.packageName, cls.name)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
         }
         return null
@@ -180,7 +181,7 @@ class CustomToolbar(loader: ClassLoader, preferences: SharedPreferences) :
     private fun openIntent(homeActivity: Activity, intent: Intent) {
         val isLocked = intent.component?.className?.contains("Locked") == true
         if (!isLocked) {
-            openIntent(homeActivity, intent)
+            homeActivity.startActivity(intent)
             return
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
@@ -205,7 +206,17 @@ class CustomToolbar(loader: ClassLoader, preferences: SharedPreferences) :
                 override fun onAuthenticationSucceeded(
                     result: android.hardware.biometrics.BiometricPrompt.AuthenticationResult?
                 ) {
-                    openIntent(homeActivity, intent)
+                    homeActivity.runOnUiThread {
+                        try {
+                            homeActivity.startActivity(intent)
+                        } catch (t: Throwable) {
+                            android.widget.Toast.makeText(
+                                homeActivity,
+                                "Gagal membuka Obrolan Terkunci: ${t.localizedMessage}",
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
                 }
             }
         )
