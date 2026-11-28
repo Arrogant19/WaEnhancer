@@ -122,7 +122,7 @@ class CustomToolbar(loader: ClassLoader, preferences: SharedPreferences) :
             val logo = toolbar.findViewById<View>(Utils.getID("toolbar_logo", "id"))
 
             val tabInstance = getTabInstance(homeActivity)
-            val archiveIntent = createArchiveIntent(homeActivity)
+            val archiveIntent = createLockedIntent(homeActivity) ?: createArchiveIntent(homeActivity)
 
             setupArchiveListener(toolbar, homeActivity, archiveIntent)
 
@@ -155,6 +155,60 @@ class CustomToolbar(loader: ClassLoader, preferences: SharedPreferences) :
                 setClassName(Utils.application.packageName, archivedClass.name)
             }
         }
+            private fun createLockedIntent(homeActivity: Activity): Intent? {
+        val names = listOf(
+            "LockedConversationsActivity",
+            "LockedChatsActivity",
+            "LockedConversationActivity"
+        )
+        for (n in names) {
+            val cls = runCatching {
+                Unobfuscator.findFirstClassUsingName(
+                    homeActivity.classLoader,
+                    StringMatchType.EndsWith,
+                    n
+                )
+            }.getOrNull() ?: continue
+            return Intent().apply {
+                setClassName(Utils.application.packageName, cls.name)
+            }
+        }
+        return null
+    }
+
+    private fun openIntent(homeActivity: Activity, intent: Intent) {
+        val isLocked = intent.component?.className?.contains("Locked") == true
+        if (!isLocked) {
+            openIntent(homeActivity, intent)
+            return
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            android.widget.Toast.makeText(
+                homeActivity,
+                "Perlu Android 11 ke atas untuk membuka obrolan terkunci dari sini",
+                android.widget.Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+        val prompt = android.hardware.biometrics.BiometricPrompt.Builder(homeActivity)
+            .setTitle("Obrolan Terkunci")
+            .setAllowedAuthenticators(
+                android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG or
+                    android.hardware.biometrics.BiometricManager.Authenticators.DEVICE_CREDENTIAL
+            )
+            .build()
+        prompt.authenticate(
+            android.os.CancellationSignal(),
+            homeActivity.mainExecutor,
+            object : android.hardware.biometrics.BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(
+                    result: android.hardware.biometrics.BiometricPrompt.AuthenticationResult?
+                ) {
+                    openIntent(homeActivity, intent)
+                }
+            }
+        )
+    }
 
         private fun setupArchiveListener(
             toolbar: ViewGroup,
@@ -175,7 +229,7 @@ class CustomToolbar(loader: ClassLoader, preferences: SharedPreferences) :
             val listener =
                 object : OnMultiClickListener(MULTI_CLICK_COUNT, MULTI_CLICK_INTERVAL.toLong()) {
                     override fun onMultiClick(v: View) {
-                        homeActivity.startActivity(intent)
+                        openIntent(homeActivity, intent)
                     }
                 }
             toolbar.setOnClickListener(listener)
@@ -187,7 +241,7 @@ class CustomToolbar(loader: ClassLoader, preferences: SharedPreferences) :
             intent: Intent
         ) {
             toolbar.setOnLongClickListener {
-                homeActivity.startActivity(intent)
+                openIntent(homeActivity, intent)
                 true
             }
         }
