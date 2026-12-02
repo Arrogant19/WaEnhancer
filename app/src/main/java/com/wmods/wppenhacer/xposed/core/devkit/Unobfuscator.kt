@@ -701,6 +701,48 @@ object Unobfuscator {
         }.getOrNull()
     }
 
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadBubbleRelativeLayoutClass(classLoader: ClassLoader): Class<*> {
+        return UnobfuscatorCache.getInstance().getClass(classLoader) {
+            findFirstClassUsingStrings(
+                classLoader,
+                StringMatchType.Contains,
+                "BubbleRelativeLayout/ConversationRowText"
+            ) ?: throw ClassNotFoundException("BubbleRelativeLayout class not found")
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadConversationAdapterGetViewMethod(classLoader: ClassLoader): Method {
+        return UnobfuscatorCache.getInstance().getMethod(classLoader) {
+            bridge.findMethod {
+                matcher {
+                    name = "getView"
+                    paramTypes(
+                        Int::class.java.name,
+                        View::class.java.name,
+                        ViewGroup::class.java.name
+                    )
+                    usingEqStrings(listOf("adapter_row"))
+                }
+            }.single().getMethodInstance(classLoader)
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadRefreshConversationMethod(classLoader: ClassLoader): Method {
+        return UnobfuscatorCache.getInstance().getMethod(classLoader) {
+            bridge.findMethod {
+                matcher {
+                    usingStrings("conversation/refresh:")
+                }
+            }.single().getMethodInstance(classLoader)
+        }
+    }
+
     fun loadDndModeMethod(classLoader: ClassLoader): Method {
         return UnobfuscatorCache.getInstance().getMethod(classLoader) {
             findFirstMethodUsingStrings(classLoader, StringMatchType.Equals, "MessageHandler/start")

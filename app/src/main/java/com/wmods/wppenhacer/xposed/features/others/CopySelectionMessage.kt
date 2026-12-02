@@ -37,10 +37,7 @@ class CopySelectionMessage(classLoader: ClassLoader, xprefs: SharedPreferences) 
             ContextMenuActionProvider.ContextMenuAction(
                 title = Utils.getString(R.string.copy_selection_action)
             ) {
-                val view = ConversationItemListener.listItems.entries.firstOrNull {
-                    it.value.messageId == wpp.key.messageID &&
-                            ConversationItemListener.isViewBoundToMessage(it.key, wpp.key.messageID)
-                }?.key
+                val view = ConversationItemListener.findBoundView(wpp.key)
                 val textView = view?.findViewById<TextView>(Utils.getID("message_text", "id"))
                 showSelectionDialog(activity, textView?.text ?: messageText)
             }
