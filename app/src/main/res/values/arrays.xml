@@ -26,6 +26,21 @@
     </string-array>
 
 
+    <string-array name="bottom_bar_mode_entries">
+        <item>@string/bottom_bar_mode_default</item>
+        <item>@string/bottom_bar_mode_auto</item>
+        <item>@string/bottom_bar_mode_selected</item>
+        <item>@string/bottom_bar_mode_labeled</item>
+        <item>@string/bottom_bar_mode_unlabeled</item>
+    </string-array>
+    <string-array name="bottom_bar_mode_values">
+        <item>default</item>
+        <item>-1</item>
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
     <string-array name="antirevoke_entries">
         <item>@string/antirevoke_buttons_desable</item>
         <item>@string/antirevoke_buttons_show_text</item>
