@@ -951,15 +951,15 @@ object Unobfuscator {
 
     @JvmStatic
     @Throws(Exception::class)
-    fun loadStatusItemTimestampMethod(loader: ClassLoader): Method {
-        return UnobfuscatorCache.getInstance().getMethod(loader) {
+    fun loadStatusItemTimestampMethod(loader: ClassLoader): Method? {
+        return UnobfuscatorCache.getInstance().getMethodOrNull(loader) {
             val statusItemClass =
                 loadUnknownStatusPlaybackMethod(loader).parameterTypes.first()
             val isStatusExpired = bridge.findMethod {
                 matcher {
                     addUsingString("StatusInfoStore/isStatusExpired", StringMatchType.Contains)
                 }
-            }.firstOrNull() ?: throw Exception("isStatusExpired method not found")
+            }.firstOrNull() ?: return@getMethodOrNull null
             val candidates = sequenceOf(isStatusExpired) + isStatusExpired.callers.asSequence()
                 .filter { it.paramTypeNames.contains(statusItemClass.name) }
             val getter = candidates.flatMap { it.invokes.asSequence() }.firstOrNull { invoke ->
@@ -967,7 +967,7 @@ object Unobfuscator {
                         invoke.paramCount == 0 &&
                         invoke.returnTypeName == Long::class.javaPrimitiveType!!.name &&
                         invoke.className == statusItemClass.name
-            } ?: throw Exception("StatusItem timestamp method not found")
+            } ?: return@getMethodOrNull null
             getter.getMethodInstance(loader)
         }
     }

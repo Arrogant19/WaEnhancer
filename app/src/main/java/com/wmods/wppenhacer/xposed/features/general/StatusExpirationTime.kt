@@ -31,7 +31,7 @@ class StatusExpirationTime(classLoader: ClassLoader, preferences: SharedPreferen
         val playbackViewClass = Unobfuscator.loadStatusPlaybackViewClass(classLoader)
         val timestampMethod = runCatching {
             Unobfuscator.loadStatusItemTimestampMethod(classLoader)
-        }.onFailure { logDebug("Status timestamp getter not found, using FMessage", it) }
+        }.onFailure { logDebug("Status timestamp getter failed, using FMessage", it) }
             .getOrNull()
 
         val fragmentClass = subtitleMethod.declaringClass
