@@ -86,16 +86,18 @@ class GlobalResourceHooker : YukiBaseHooker() {
         }
     }
 
+    private fun assetsOf(resourcesImplClass: Class<*>, resourcesImpl: Any): AssetManager? =
+        runCatching {
+            resourcesImplClass.getDeclaredMethod("getAssets").apply { isAccessible = true }
+                .invoke(resourcesImpl) as? AssetManager
+        }.getOrNull()
+
     override fun onHook() {
-        "android.content.res.ResourcesImpl".toClass().resolve().constructor {}.hookAll {
+        val resourcesImplClass = "android.content.res.ResourcesImpl".toClass()
+        resourcesImplClass.resolve().constructor {}.hookAll {
             after {
-                var assetManager: AssetManager? = null
-                for (arg in args) {
-                    if (arg is AssetManager) {
-                        assetManager = arg
-                        break
-                    }
-                }
+                val assetManager = args.firstOrNull { it is AssetManager } as? AssetManager
+                    ?: assetsOf(resourcesImplClass, instance)
                 if (assetManager != null) {
                     injectIntoAssetManager(assetManager)
                 } else {
