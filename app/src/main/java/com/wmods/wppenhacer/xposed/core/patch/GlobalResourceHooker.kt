@@ -15,6 +15,7 @@ import com.highcapable.yukihookapi.extension.kavaref.toClassOrNull
 import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
 import com.highcapable.yukihookapi.hook.factory.injectModuleResources
 import com.highcapable.yukihookapi.hook.log.YLog
+import com.wmods.wppenhacer.BuildConfig
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -28,7 +29,7 @@ class GlobalResourceHooker : YukiBaseHooker() {
     private val injectedModulePath: String? by lazy { copyModuleApkToHostFilesDir() }
 
     private fun copyModuleApkToHostFilesDir(): String? {
-        val sourcePath = module.sourceDir ?: return null
+        val sourcePath = currentModulePath() ?: return null
         val hostDataDir = appInfo.dataDir.takeIf { it.isNotBlank() } ?: return null
         val hostFilesDir = File(hostDataDir, "files")
         val targetFile = File(hostFilesDir, COPIED_APK_NAME)
@@ -58,6 +59,17 @@ class GlobalResourceHooker : YukiBaseHooker() {
         }.getOrNull() ?: sourcePath
     }
 
+    private fun currentModulePath(): String? {
+        val knownPath = module.sourceDir
+        if (!knownPath.isNullOrBlank() && File(knownPath).isFile) return knownPath
+        val context = appContext ?: return knownPath
+        val currentPath = runCatching {
+            context.packageManager.getApplicationInfo(BuildConfig.APPLICATION_ID, 0).sourceDir
+        }.getOrNull()?.takeIf { File(it).isFile } ?: return knownPath
+        YLog.warn("Module APK $knownPath not found, using $currentPath")
+        return currentPath
+    }
+
     private fun getFileFingerprint(path: String): String? {
         val file = File(path)
         if (!file.isFile) return null
@@ -71,7 +83,7 @@ class GlobalResourceHooker : YukiBaseHooker() {
             return
         }
 
-        val pathToInject = injectedModulePath ?: module.sourceDir ?: return
+        val pathToInject = injectedModulePath ?: currentModulePath() ?: return
 
         runCatching {
             assetManager.asResolver()

@@ -54,10 +54,10 @@ object Unobfuscator {
     val cacheClasses = ConcurrentHashMap<String, Class<*>>()
 
     @JvmStatic
-    fun initWithPath(path: String): Boolean {
+    fun initWithPath(path: String, classLoader: ClassLoader? = null): Boolean {
         return try {
             dexKitManager?.close()
-            dexKitManager = DexKitManager(path)
+            dexKitManager = DexKitManager(path, classLoader)
             true
         } catch (_: Exception) {
             false
