@@ -19,6 +19,8 @@ import com.wmods.wppenhacer.utils.StateListDrawableCompact
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.utils.DesignUtils
 import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
+import com.wmods.wppenhacer.xposed.utils.YukiLog
+import java.util.concurrent.atomic.AtomicBoolean
 
 internal object ChatInfoTheme {
     private val activityNames = setOf(
@@ -32,6 +34,18 @@ internal object ChatInfoTheme {
         val thumb: ColorStateList,
         val track: ColorStateList
     )
+
+    private val reportedFailure = AtomicBoolean()
+
+    fun safelyApply(action: () -> Unit) {
+        runCatching(action).onFailure(::reportFailure)
+    }
+
+    private fun reportFailure(error: Throwable) {
+        if (reportedFailure.compareAndSet(false, true)) {
+            YukiLog.log("Chat info Monet styling failed: $error")
+        }
+    }
 
     private val styles = HashMap<Boolean, Style>()
 
@@ -97,7 +111,9 @@ internal object ChatInfoTheme {
         }
     }
 
-    private fun applyStyle(view: View) {
+    private fun applyStyle(view: View) = safelyApply { applyStyleUnchecked(view) }
+
+    private fun applyStyleUnchecked(view: View) {
         val style = style() ?: return
         view.background?.let { background ->
             // Resource drawables can share constant state with other screens.
@@ -143,11 +159,17 @@ internal object ChatInfoTheme {
     }
 
     private fun replaceSurfaceColors(colors: ColorStateList, replacements: HashMap<String, String>): ColorStateList {
-        val originals = ReflectionUtils.getObjectField(colors, "mColors") as IntArray
-        val mapped = originals.map { IColors.getFromIntColor(it, replacements) }.toIntArray()
-        if (originals.contentEquals(mapped)) return colors
-        @Suppress("UNCHECKED_CAST")
-        val states = ReflectionUtils.getObjectField(colors, "mStateSpecs") as Array<IntArray>
-        return ColorStateList(states, mapped)
+        return runCatching {
+            val originals = ReflectionUtils.getObjectField(colors, "mColors") as? IntArray ?: return colors
+            val mapped = originals.map { IColors.getFromIntColor(it, replacements) }.toIntArray()
+            if (originals.contentEquals(mapped)) return colors
+            val stateSpecs = ReflectionUtils.getObjectField(colors, "mStateSpecs") as? Array<*> ?: return colors
+            val states = stateSpecs.map { it as? IntArray ?: return colors }.toTypedArray()
+            if (states.size != mapped.size) return colors
+            ColorStateList(states, mapped)
+        }.getOrElse {
+            reportFailure(it)
+            colors
+        }
     }
 }

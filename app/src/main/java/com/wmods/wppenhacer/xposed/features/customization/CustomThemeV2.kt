@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.content.res.AssetManager
 import android.content.res.ColorStateList
 import android.content.res.Resources
+import android.graphics.Canvas
 import android.graphics.BitmapShader
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
@@ -397,10 +398,8 @@ class CustomThemeV2(loader: ClassLoader, preferences: SharedPreferences) :
         // COLOR_WITH_WA_OVERLAY palettes create their drawables separately.
         val factory = Unobfuscator.loadDefaultDoodleWallpaperMethod(classLoader)
         require(Drawable::class.java.isAssignableFrom(factory.returnType))
-        val backdrop = factory.returnType.declaredFields.single {
-            it.type == Int::class.javaPrimitiveType && !java.lang.reflect.Modifier.isStatic(it.modifiers)
-        }.apply { isAccessible = true }
-        val paintFields = ReflectionUtils.getFieldsByType(factory.returnType, Paint::class.java)
+        val backdropFields = WallpaperDrawableFields.ofType(factory.returnType, Int::class.javaPrimitiveType!!)
+        val paintFields = WallpaperDrawableFields.ofType(factory.returnType, Paint::class.java)
         var reportedFailure = false
 
         factory.hook {
@@ -420,7 +419,10 @@ class CustomThemeV2(loader: ClassLoader, preferences: SharedPreferences) :
                     // have already replaced the drawable's backdrop with Monet.
                     val patternPaint = paintFields.mapNotNull { it.get(drawable) as? Paint }
                         .single { it.shader is BitmapShader }
-                    backdrop.setInt(drawable, surface)
+                    // Ignore non-color integers (counters, dimensions, etc.). If
+                    // several opaque colors exist, leave the backdrop untouched
+                    // rather than changing an unrelated field or losing the tint.
+                    WallpaperDrawableFields.backdrop(drawable, backdropFields)?.setInt(drawable, surface)
                     patternPaint.colorFilter = PorterDuffColorFilter(
                         MonetWallpaperColors.doodleColor(surface, accent), PorterDuff.Mode.SRC_IN
                     )
@@ -444,11 +446,13 @@ class CustomThemeV2(loader: ClassLoader, preferences: SharedPreferences) :
         val setContentColor = infoCard.getMethod("setContentColor", Int::class.javaPrimitiveType)
         infoCard.resolve().firstMethod {
             name = "onDraw"
-            parameters(android.graphics.Canvas::class)
+            parameters(Canvas::class)
         }.hook {
             before {
                 val view = instance as View
-                ChatInfoTheme.cardContentColor(view)?.let { setContentColor.invoke(view, it) }
+                ChatInfoTheme.safelyApply {
+                    ChatInfoTheme.cardContentColor(view)?.let { setContentColor.invoke(view, it) }
+                }
             }
         }
         WppCore.addListenerActivity { activity, type ->
@@ -457,13 +461,13 @@ class CustomThemeV2(loader: ClassLoader, preferences: SharedPreferences) :
             ) return@addListenerActivity
             val root = activity.window.decorView
             root.post {
-                ChatInfoTheme.applyTree(root)
+                ChatInfoTheme.safelyApply { ChatInfoTheme.applyTree(root) }
             }
         }
         ViewHookDispatcher.onAttachedToWindow(this) { view ->
-            if (ChatInfoTheme.isChatInfoView(view)) {
-                view.post { ChatInfoTheme.apply(view) }
-            }
+            val activity = WppCore.getCurrentActivity() ?: return@onAttachedToWindow
+            if (!ChatInfoTheme.isChatInfo(activity)) return@onAttachedToWindow
+            view.post { ChatInfoTheme.safelyApply { ChatInfoTheme.apply(view) } }
         }
     }
 

@@ -329,7 +329,7 @@ object Utils {
         if (checkKey != null && !prefs.getBoolean(checkKey, false)) return Properties()
         val text = prefs.getString(key, "").orEmpty()
         return if (key == "custom_css") {
-            ThemeProperties.parse(text, prefs.getString("css_theme", "").orEmpty())
+            ThemeProperties.parse(prefs.getString("css_theme", "").orEmpty(), text)
         } else {
             ThemeProperties.parse(text)
         }
