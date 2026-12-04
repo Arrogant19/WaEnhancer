@@ -260,7 +260,7 @@ class HideSeen(loader: ClassLoader, preferences: SharedPreferences) :
 
     private fun isUnknownNumber(userJid: FMessageWpp.UserJid): Boolean {
         if (!hideReceiptUnknown || userJid.isGroup || userJid.isStatus || userJid.isNewsletter) return false
-        return WaContactWpp.getWaContactFromJid(userJid)?.isSavedContact() == false
+        return WaContactWpp.isSavedContact(userJid) == false
     }
 
     private fun checkPrivacyAndHideReceipt(userJid: FMessageWpp.UserJid): Boolean {
