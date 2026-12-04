@@ -581,4 +581,7 @@
     <string name="hide_launcher_icon_sum">Masquer l\'icône de l\'application WAE du lanceur</string>
     <string name="hide_launcher_icon_dialog_title">Masquer l\'icône</string>
     <string name="hide_launcher_icon_dialog_msg">Si vous masquez l\'icône de l\'application, vous ne pourrez l\'ouvrir que depuis le menu des paramètres de WhatsApp ou depuis le gestionnaire LSPosed/Vector.\n\nLe raccourci du menu WhatsApp a été automatiquement activé.</string>
+    <string name="toastdeleted_sources">Afficher le toast pour</string>
+    <string name="toastdeleted_sources_sum">Choisissez les discussions pour lesquelles le toast de message supprimé s\'affiche</string>
+    <string name="private_chats">Discussions privées</string>
 </resources>

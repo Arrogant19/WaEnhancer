@@ -581,4 +581,7 @@
     <string name="hide_launcher_icon_sum">WAE-App-Symbol aus dem Launcher ausblenden</string>
     <string name="hide_launcher_icon_dialog_title">Symbol ausblenden</string>
     <string name="hide_launcher_icon_dialog_msg">Wenn Sie das App-Symbol ausblenden, können Sie es nur über das WhatsApp-Einstellungsmenü oder den LSPosed/Vector-Manager öffnen.\n\nDie WhatsApp-Menüverknüpfung wurde automatisch aktiviert.</string>
+    <string name="toastdeleted_sources">Hinweis anzeigen für</string>
+    <string name="toastdeleted_sources_sum">Wähle, für welche Chats der Hinweis zu gelöschten Nachrichten angezeigt wird</string>
+    <string name="private_chats">Einzelchats</string>
 </resources>

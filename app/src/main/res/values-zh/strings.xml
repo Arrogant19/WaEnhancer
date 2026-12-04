@@ -578,4 +578,7 @@
     <string name="hide_launcher_icon_sum">从启动器中隐藏 WAE 应用图标</string>
     <string name="hide_launcher_icon_dialog_title">隐藏图标</string>
     <string name="hide_launcher_icon_dialog_msg">如果您隐藏应用图标，您只能从 WhatsApp 设置菜单或 LSPosed/Vector 管理器中打开它。\n\nWhatsApp 菜单快捷方式已自动启用。</string>
+    <string name="toastdeleted_sources">显示提示的范围</string>
+    <string name="toastdeleted_sources_sum">选择在哪些聊天中显示消息删除提示</string>
+    <string name="private_chats">私聊</string>
 </resources>

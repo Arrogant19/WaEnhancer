@@ -581,4 +581,7 @@
     <string name="hide_launcher_icon_sum">إخفاء أيقونة تطبيق WAE من مشغل التطبيقات</string>
     <string name="hide_launcher_icon_dialog_title">إخفاء الأيقونة</string>
     <string name="hide_launcher_icon_dialog_msg">إذا قمت بإخفاء أيقونة التطبيق، يمكنك فقط فتحه من قائمة إعدادات WhatsApp أو من مدير LSPosed/Vector.\n\nتم تمكين اختصار قائمة WhatsApp تلقائيًا.</string>
+    <string name="toastdeleted_sources">إظهار الإشعار لـ</string>
+    <string name="toastdeleted_sources_sum">اختر المحادثات التي يظهر فيها إشعار حذف الرسالة</string>
+    <string name="private_chats">المحادثات الخاصة</string>
 </resources>

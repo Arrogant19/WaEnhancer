@@ -581,4 +581,7 @@
     <string name="hide_launcher_icon_sum">Скрыть иконку приложения WAE из лаунчера</string>
     <string name="hide_launcher_icon_dialog_title">Скрыть иконку</string>
     <string name="hide_launcher_icon_dialog_msg">Если вы скроете иконку приложения, вы сможете открыть его только из меню настроек WhatsApp или через менеджер LSPosed/Vector.\n\nЯрлык меню WhatsApp был автоматически включен.</string>
+    <string name="toastdeleted_sources">Показывать уведомление для</string>
+    <string name="toastdeleted_sources_sum">Выберите, в каких чатах показывать уведомление об удалённом сообщении</string>
+    <string name="private_chats">Личные чаты</string>
 </resources>

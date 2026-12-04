@@ -581,4 +581,7 @@
     <string name="hide_launcher_icon_sum">WAE uygulama simgesini başlatıcıdan gizle</string>
     <string name="hide_launcher_icon_dialog_title">Simgeyi Gizle</string>
     <string name="hide_launcher_icon_dialog_msg">Uygulama simgesini gizlerseniz, uygulamayı yalnızca WhatsApp ayarlar menüsünden veya LSPosed/Vector yöneticisinden açabilirsiniz.\n\nWhatsApp menü kısayolu otomatik olarak etkinleştirildi.</string>
+    <string name="toastdeleted_sources">Bildirimi şunlar için göster</string>
+    <string name="toastdeleted_sources_sum">Silinen mesaj bildiriminin hangi sohbetlerde gösterileceğini seçin</string>
+    <string name="private_chats">Özel sohbetler</string>
 </resources>

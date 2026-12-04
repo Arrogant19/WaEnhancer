@@ -590,4 +590,7 @@
     <string name="hide_launcher_icon_sum">Oculta o ícone do WAE no launcher</string>
     <string name="hide_launcher_icon_dialog_title">Ocultar ícone</string>
     <string name="hide_launcher_icon_dialog_msg">Se você ocultar o ícone, só poderá abrir o app pelo menu de configurações do WhatsApp ou pelo gerenciador LSPosed/Vector.\n\nO atalho no menu do WhatsApp foi ativado automaticamente.</string>
+    <string name="toastdeleted_sources">Mostrar o aviso para</string>
+    <string name="toastdeleted_sources_sum">Escolha em quais conversas o aviso de mensagem apagada aparece</string>
+    <string name="private_chats">Conversas privadas</string>
 </resources>

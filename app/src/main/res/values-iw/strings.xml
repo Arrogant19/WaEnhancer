@@ -583,4 +583,7 @@
     <string name="hide_launcher_icon_sum">הסתרת סמל אפליקציית WAE ממסך הבית</string>
     <string name="hide_launcher_icon_dialog_title">הסתרת סמל</string>
     <string name="hide_launcher_icon_dialog_msg">אם תסתיר את סמל האפליקציה, תוכל לפתוח אותה רק מתפריט ההגדרות של WhatsApp או ממנהל LSPosed/Vector.\n\nקיצור הדרך לתפריט WhatsApp הופעל באופן אוטומטי.</string>
+    <string name="toastdeleted_sources">הצג את ההודעה עבור</string>
+    <string name="toastdeleted_sources_sum">בחר באילו צ\'אטים תוצג ההודעה על מחיקת הודעה</string>
+    <string name="private_chats">צ\'אטים פרטיים</string>
 </resources>

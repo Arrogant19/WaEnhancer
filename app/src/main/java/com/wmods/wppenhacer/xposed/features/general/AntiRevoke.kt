@@ -633,7 +633,15 @@ class AntiRevoke(loader: ClassLoader, preferences: SharedPreferences) :
         val taskerAction = if (jidAuthor.isStatus) "deleted_status" else "deleted_message"
 
         if (xprefs.getBoolean("toastdeleted", false)) {
-            Utils.showToast(message, Toast.LENGTH_LONG)
+            val source = when {
+                jidAuthor.isStatus -> "status"
+                jidAuthor.isGroup -> "groups"
+                else -> "private"
+            }
+            val sources = xprefs.getStringSet("toastdeleted_sources", null)
+            if (sources == null || source in sources) {
+                Utils.showToast(message, Toast.LENGTH_LONG)
+            }
         }
 
         Tasker.sendTaskerEvent(name, jidAuthor.phoneNumber, taskerAction)

@@ -580,4 +580,7 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="hide_launcher_icon_sum">Sembunyikan ikon aplikasi WAE dari peluncur</string>
     <string name="hide_launcher_icon_dialog_title">Sembunyikan Ikon</string>
     <string name="hide_launcher_icon_dialog_msg">Jika Anda menyembunyikan ikon aplikasi, Anda hanya dapat membukanya dari menu pengaturan WhatsApp atau dari pengelola LSPosed/Vector.\n\nPintasan menu WhatsApp telah diaktifkan secara otomatis.</string>
+    <string name="toastdeleted_sources">Tampilkan toast untuk</string>
+    <string name="toastdeleted_sources_sum">Pilih obrolan yang menampilkan toast pesan dihapus</string>
+    <string name="private_chats">Obrolan pribadi</string>
 </resources>
