@@ -1603,6 +1603,23 @@ object Unobfuscator {
 
     @Throws(Exception::class)
     @JvmStatic
+    fun loadMessageEditTimestampField(loader: ClassLoader): Field {
+        return UnobfuscatorCache.getInstance().getField(loader) {
+            val editInfoClass = loadCallerMessageEditMethod(loader).returnType
+            val methodData = bridge.getMethodData(loadMessageEditMethod(loader))
+                ?: throw NoSuchFieldException("MessageEdit method data not found")
+            for (ufield in methodData.usingFields) {
+                val field = ufield.field.getFieldInstance(loader)
+                if (field.declaringClass == editInfoClass && field.type == Long::class.javaPrimitiveType) {
+                    return@getField field
+                }
+            }
+            throw NoSuchFieldException("MessageEdit timestamp field not found")
+        }
+    }
+
+    @Throws(Exception::class)
+    @JvmStatic
     fun loadGetEditMessageMethod(loader: ClassLoader): Method {
         return UnobfuscatorCache.getInstance().getMethod(loader) {
             val method = findFirstMethodUsingStrings(
