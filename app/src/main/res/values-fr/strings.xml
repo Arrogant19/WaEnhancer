@@ -576,4 +576,5 @@
     <string name="bottom_bar_mode_selected">Sélectionné</string>
     <string name="bottom_bar_mode_labeled">Étiqueté</string>
     <string name="bottom_bar_mode_unlabeled">Sans étiquette</string>
+    <string name="jump_first_message_scroll_button">Au-dessus du bouton de défilement vers le bas</string>
 </resources>

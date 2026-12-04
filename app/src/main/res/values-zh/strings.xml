@@ -573,4 +573,5 @@
     <string name="bottom_bar_mode_selected">仅选中项</string>
     <string name="bottom_bar_mode_labeled">显示标签</string>
     <string name="bottom_bar_mode_unlabeled">不显示标签</string>
+    <string name="jump_first_message_scroll_button">在滚动到底部按钮上方</string>
 </resources>

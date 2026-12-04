@@ -509,6 +509,19 @@ object WppCore {
     }
 
     @JvmStatic
+    fun getFMessageFromRowId(rowId: Long): Any? {
+        val messageStore = mCachedMessageStore ?: return null
+        val method = Unobfuscator.loadCachedMessageStoreRowIdMethod(messageStore.javaClass.classLoader!!)
+            ?.takeIf { it.declaringClass.isInstance(messageStore) } ?: return null
+        return try {
+            method.invoke(messageStore, rowId)
+        } catch (e: Exception) {
+            YukiLog.log(e)
+            null
+        }
+    }
+
+    @JvmStatic
     fun createUserJid(rawjid: String?): Any? {
         if (rawjid == null) return null
         return try {

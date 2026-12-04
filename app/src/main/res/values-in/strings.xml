@@ -585,4 +585,5 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="bottom_bar_mode_selected">Terpilih</string>
     <string name="bottom_bar_mode_labeled">Berlabel</string>
     <string name="bottom_bar_mode_unlabeled">Tanpa label</string>
+    <string name="jump_first_message_scroll_button">Di atas tombol gulir ke bawah</string>
 </resources>

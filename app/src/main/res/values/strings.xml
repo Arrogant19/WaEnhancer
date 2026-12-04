@@ -654,4 +654,5 @@
     <string name="status_expiration_time">Status expiration time</string>
     <string name="status_expiration_time_sum">Shows in the status viewer how long each status has left before it expires</string>
     <string name="status_expires_in">expires in %1$s</string>
+    <string name="jump_first_message_scroll_button">Above the scroll-to-bottom button</string>
 </resources>

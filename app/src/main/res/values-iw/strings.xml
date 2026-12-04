@@ -578,4 +578,5 @@
     <string name="bottom_bar_mode_selected">נבחר</string>
     <string name="bottom_bar_mode_labeled">מתויג</string>
     <string name="bottom_bar_mode_unlabeled">ללא תווית</string>
+    <string name="jump_first_message_scroll_button">מעל לחצן הגלילה למטה</string>
 </resources>

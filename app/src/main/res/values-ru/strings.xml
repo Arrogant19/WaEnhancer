@@ -576,4 +576,5 @@
     <string name="bottom_bar_mode_selected">Только выбранная</string>
     <string name="bottom_bar_mode_labeled">С подписями</string>
     <string name="bottom_bar_mode_unlabeled">Без подписей</string>
+    <string name="jump_first_message_scroll_button">Над кнопкой прокрутки вниз</string>
 </resources>

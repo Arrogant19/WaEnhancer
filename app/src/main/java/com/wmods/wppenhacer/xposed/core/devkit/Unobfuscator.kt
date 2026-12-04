@@ -2584,6 +2584,55 @@ object Unobfuscator {
         }
     }
 
+    @JvmStatic
+    fun loadCachedMessageStoreRowIdMethod(loader: ClassLoader): Method? {
+        return UnobfuscatorCache.getInstance().getMethodOrNull(loader) {
+            findAllMethodUsingStrings(
+                loader,
+                StringMatchType.Equals,
+                "CachedMessageStore/getMessage/rowId"
+            ).firstOrNull { it.parameterTypes.contentEquals(arrayOf(Long::class.javaPrimitiveType)) }
+        }
+    }
+
+    @JvmStatic
+    fun loadScrollToMessageMethod(loader: ClassLoader): Method? {
+        return UnobfuscatorCache.getInstance().getMethodOrNull(loader) {
+            val fMessage = loadFMessageClass(loader).name
+            val controller = bridge.findClass {
+                matcher {
+                    methods {
+                        add {
+                            returnType = "void"
+                            paramTypes(fMessage, fMessage, fMessage, Int::class.java.name)
+                        }
+                        add { returnType = "com.whatsapp.conversation.ConversationListViewImpl" }
+                        add {
+                            name = "<init>"
+                            paramTypes(Context::class.java.name)
+                        }
+                    }
+                }
+            }.singleOrNull() ?: return@getMethodOrNull null
+            val scrollWithOptions = controller.findMethod {
+                matcher {
+                    returnType = "void"
+                    paramTypes(fMessage, fMessage, fMessage, Int::class.java.name)
+                }
+            }.singleOrNull() ?: return@getMethodOrNull null
+            controller.findMethod {
+                matcher {
+                    modifiers = Modifier.PUBLIC
+                    returnType = "void"
+                    paramTypes(fMessage)
+                    invokeMethods {
+                        add { descriptor = scrollWithOptions.descriptor }
+                    }
+                }
+            }.singleOrNull()?.getMethodInstance(loader)
+        }
+    }
+
     @Throws(Exception::class)
     @JvmStatic
     fun loadAbstractMediaMessageClass(loader: ClassLoader): Class<*> {

@@ -585,4 +585,5 @@
     <string name="bottom_bar_mode_selected">Selecionado</string>
     <string name="bottom_bar_mode_labeled">Com rótulo</string>
     <string name="bottom_bar_mode_unlabeled">Sem rótulo</string>
+    <string name="jump_first_message_scroll_button">Acima do botão de rolar para o fim</string>
 </resources>

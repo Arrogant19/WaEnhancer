@@ -134,8 +134,10 @@
             app:summary="@string/show_contact_added_status_sum"
             app:title="@string/show_contact_added_status" />
 
-        <rikka.material.preference.MaterialSwitchPreference
-            app:key="jump_first_message"
+        <ListPreference
+            app:entries="@array/jump_first_message_mode_entries"
+            app:entryValues="@array/jump_first_message_mode_values"
+            app:key="jump_first_message_mode"
             app:summary="@string/jump_first_message_sum"
             app:title="@string/jump_first_message" />
 

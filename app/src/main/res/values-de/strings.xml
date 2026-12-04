@@ -576,4 +576,5 @@
     <string name="bottom_bar_mode_selected">Ausgewählt</string>
     <string name="bottom_bar_mode_labeled">Beschriftet</string>
     <string name="bottom_bar_mode_unlabeled">Unbeschriftet</string>
+    <string name="jump_first_message_scroll_button">Über der Schaltfläche „Nach unten scrollen“</string>
 </resources>
