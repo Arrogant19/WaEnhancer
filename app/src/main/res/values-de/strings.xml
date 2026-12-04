@@ -577,4 +577,8 @@
     <string name="bottom_bar_mode_labeled">Beschriftet</string>
     <string name="bottom_bar_mode_unlabeled">Unbeschriftet</string>
     <string name="jump_first_message_scroll_button">Über der Schaltfläche „Nach unten scrollen“</string>
+    <string name="hide_launcher_icon">WAE-Symbol ausblenden</string>
+    <string name="hide_launcher_icon_sum">WAE-App-Symbol aus dem Launcher ausblenden</string>
+    <string name="hide_launcher_icon_dialog_title">Symbol ausblenden</string>
+    <string name="hide_launcher_icon_dialog_msg">Wenn Sie das App-Symbol ausblenden, können Sie es nur über das WhatsApp-Einstellungsmenü oder den LSPosed/Vector-Manager öffnen.\n\nDie WhatsApp-Menüverknüpfung wurde automatisch aktiviert.</string>
 </resources>

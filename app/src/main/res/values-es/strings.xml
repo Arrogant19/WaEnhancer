@@ -577,4 +577,8 @@
     <string name="bottom_bar_mode_labeled">Etiquetado</string>
     <string name="bottom_bar_mode_unlabeled">Sin etiquetar</string>
     <string name="jump_first_message_scroll_button">Encima del botón de desplazarse al final</string>
+    <string name="hide_launcher_icon">Ocultar icono de WAE</string>
+    <string name="hide_launcher_icon_sum">Ocultar el icono de la aplicación WAE del lanzador</string>
+    <string name="hide_launcher_icon_dialog_title">Ocultar icono</string>
+    <string name="hide_launcher_icon_dialog_msg">Si ocultas el icono de la aplicación, solo podrás abrirla desde el menú de ajustes de WhatsApp o desde el gestor LSPosed/Vector.\n\nEl acceso directo al menú de WhatsApp se ha activado automáticamente.</string>
 </resources>

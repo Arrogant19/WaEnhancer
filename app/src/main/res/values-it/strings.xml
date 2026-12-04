@@ -646,4 +646,8 @@
     <string name="status_expiration_time_sum">Mostra nel visualizzatore degli stati quanto manca alla scadenza di ogni stato</string>
     <string name="status_expires_in">scade tra %1$s</string>
     <string name="jump_first_message_scroll_button">Sopra il pulsante di scorrimento in basso</string>
+    <string name="hide_launcher_icon">Nascondi icona WAE</string>
+    <string name="hide_launcher_icon_sum">Nascondi l\'icona dell\'app WAE dal launcher</string>
+    <string name="hide_launcher_icon_dialog_title">Nascondi icona</string>
+    <string name="hide_launcher_icon_dialog_msg">Se nascondi l\'icona dell\'app, potrai aprirla solo dal menu delle impostazioni di WhatsApp o dal gestore LSPosed/Vector.\n\nLa scorciatoia del menu di WhatsApp è stata abilitata automaticamente.</string>
 </resources>

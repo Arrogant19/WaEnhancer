@@ -577,4 +577,8 @@
     <string name="bottom_bar_mode_labeled">Etiketli</string>
     <string name="bottom_bar_mode_unlabeled">Etiketsiz</string>
     <string name="jump_first_message_scroll_button">Aşağı kaydırma düğmesinin üstünde</string>
+    <string name="hide_launcher_icon">WAE Simgesini Gizle</string>
+    <string name="hide_launcher_icon_sum">WAE uygulama simgesini başlatıcıdan gizle</string>
+    <string name="hide_launcher_icon_dialog_title">Simgeyi Gizle</string>
+    <string name="hide_launcher_icon_dialog_msg">Uygulama simgesini gizlerseniz, uygulamayı yalnızca WhatsApp ayarlar menüsünden veya LSPosed/Vector yöneticisinden açabilirsiniz.\n\nWhatsApp menü kısayolu otomatik olarak etkinleştirildi.</string>
 </resources>
