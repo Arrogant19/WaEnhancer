@@ -12,8 +12,10 @@ import com.wmods.wppenhacer.xposed.core.Feature
 import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
+import com.wmods.wppenhacer.xposed.utils.ReflectionUtils
 import com.wmods.wppenhacer.xposed.utils.Utils
 import com.wmods.wppenhacer.xposed.utils.YukiLog
+import org.luckypray.dexkit.query.enums.StringMatchType
 
 class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(loader, preferences) {
 
@@ -27,7 +29,40 @@ class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
         if (!taskerEnabled) return
 
         hookReceiveMessage()
+        hookOwnSentMessage()
         registerSenderMessage()
+    }
+
+    private fun hookOwnSentMessage() {
+        val messageJobMethod = Unobfuscator.loadBlueOnReplayMessageJobMethod(classLoader)
+        val messageSendClass = Unobfuscator.findFirstClassUsingName(
+            classLoader,
+            StringMatchType.EndsWith,
+            "SendE2EMessageJob"
+        )
+        messageJobMethod.hook {
+            before {
+                val job = instance
+                if (!messageSendClass.isInstance(job)) return@before
+                if (ReflectionUtils.getIntField(job, "retryCount") != 0) return@before
+                val rawJid = ReflectionUtils.getObjectField(job, "jid") as? String ?: return@before
+                val messageId = ReflectionUtils.getObjectField(job, "id") as? String ?: return@before
+                val userJid = FMessageWpp.UserJid(rawJid)
+                if (userJid.isNull || userJid.isStatus || userJid.isNewsletter) return@before
+                Utils.databaseExecutor.execute {
+                    val fMsg = FMessageWpp.Key(messageId, userJid, true).fMessage ?: return@execute
+                    val msg = fMsg.messageStr
+                    if (msg.isNullOrEmpty()) return@execute
+                    val name = WppCore.getContactName(userJid)
+                    val intent = Intent("com.wmods.wppenhacer.OWN_MESSAGE_SENT")
+                    intent.putExtra("number", userJid.phoneNumber)
+                    intent.putExtra("name", name)
+                    intent.putExtra("message", msg)
+                    intent.putExtra("group", userJid.isGroup)
+                    Utils.application.sendBroadcast(intent)
+                }
+            }
+        }
     }
 
     private fun registerSenderMessage() {
