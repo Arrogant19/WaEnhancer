@@ -23,7 +23,7 @@ class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
 
     @Throws(Throwable::class)
     override fun doHook() {
-        val taskerEnabled = xprefs.getBoolean("tasker", false)
+        taskerEnabled = xprefs.getBoolean("tasker", false)
         if (!taskerEnabled) return
 
         hookReceiveMessage()
@@ -65,9 +65,11 @@ class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
     }
 
     companion object {
+        @Volatile
+        private var taskerEnabled = false
+
         @JvmStatic
         fun sendTaskerEvent(name: String?, number: String?, event: String) {
-            val taskerEnabled = false
             if (!taskerEnabled) return
 
             val intent = Intent("com.wmods.wppenhacer.EVENT")
