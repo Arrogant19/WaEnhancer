@@ -1,7 +1,17 @@
+[NEW]
+* New option to hide the WaEnhancer icon from the launcher. You can still open it from the WhatsApp menu or from LSPosed/Vector
+* "Jump to First Message" can now show its button right above the scroll-to-bottom button, and jumps to the first message without reopening the chat
+* New option to choose whether the deleted message toast shows for private chats, groups and status
+* Tasker can now react to the messages you send
+* Added x86_64 builds for x86_64 devices and emulators
+
 [IMPROVED]
 * Anti-revoke now also keeps messages deleted from chats that use the new contact identifiers, and blocks status deletions that were being missed
+* Monet colors now also apply to the chat bubbles, the default chat background and the contact and group info screens, without overriding custom CSS, bubbles or wallpapers (Thanks to @chicco-carone)
 
 [FIXED]
 * Fixed "Hide delivered for non-contacts" and "Block calls from unknown numbers" treating saved contacts as unknown
 * Fixed the edit history showing every edit as the original message
 * Fixed sharing a status as your own status failing when the status was not downloaded yet
+* Fixed videos failing to send ("Can't send this video") when HD quality videos is turned off (Thanks to @Obegg)
+* Fixed Tasker events (contact online, deleted messages, views and calls) not being sent
