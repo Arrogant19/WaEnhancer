@@ -569,4 +569,19 @@
     <string name="status_expiration_time">Délai d\'expiration du statut</string>
     <string name="status_expiration_time_sum">Affiche dans le lecteur de statuts le temps restant avant l\'expiration de chaque statut</string>
     <string name="status_expires_in">expire dans %1$s</string>
+    <string name="bottom_bar_mode">Mode d\'étiquetage de la barre inférieure</string>
+    <string name="bottom_bar_mode_sum">Choisissez comment les étiquettes sont affichées dans la barre de navigation inférieure.</string>
+    <string name="bottom_bar_mode_default">Par défaut de WhatsApp</string>
+    <string name="bottom_bar_mode_auto">Automatique</string>
+    <string name="bottom_bar_mode_selected">Sélectionné</string>
+    <string name="bottom_bar_mode_labeled">Étiqueté</string>
+    <string name="bottom_bar_mode_unlabeled">Sans étiquette</string>
+    <string name="jump_first_message_scroll_button">Au-dessus du bouton de défilement vers le bas</string>
+    <string name="hide_launcher_icon">Masquer l\'icône WAE</string>
+    <string name="hide_launcher_icon_sum">Masquer l\'icône de l\'application WAE du lanceur</string>
+    <string name="hide_launcher_icon_dialog_title">Masquer l\'icône</string>
+    <string name="hide_launcher_icon_dialog_msg">Si vous masquez l\'icône de l\'application, vous ne pourrez l\'ouvrir que depuis le menu des paramètres de WhatsApp ou depuis le gestionnaire LSPosed/Vector.\n\nLe raccourci du menu WhatsApp a été automatiquement activé.</string>
+    <string name="toastdeleted_sources">Afficher le toast pour</string>
+    <string name="toastdeleted_sources_sum">Choisissez les discussions pour lesquelles le toast de message supprimé s\'affiche</string>
+    <string name="private_chats">Discussions privées</string>
 </resources>

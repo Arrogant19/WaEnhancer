@@ -27,6 +27,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.xposed.core.FeatureLoader
+import com.wmods.wppenhacer.xposed.core.WppCore
 import com.wmods.wppenhacer.xposed.core.WppCore.getClientBridge
 import com.wmods.wppenhacer.xposed.core.WppCore.getContactName
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp.UserJid
@@ -170,7 +171,7 @@ object Utils {
             return copyFile(FileInputStream(srcFile), destFolder, name, onSaved)
         } catch (e: Exception) {
             YukiLog.log(e)
-            return e.message
+            return e.toString()
         }
     }
 
@@ -208,7 +209,7 @@ object Utils {
             }
         } catch (e: Exception) {
             YukiLog.log(e)
-            return e.message
+            return e.toString()
         }
     }
 
@@ -325,29 +326,13 @@ object Utils {
     }
 
     fun getProperties(prefs: SharedPreferences, key: String?, checkKey: String?): Properties {
-        val properties = Properties()
-        if (checkKey != null && !prefs.getBoolean(checkKey, false)) return properties
-        val text = prefs.getString(key, "")!!
-        val pattern = Pattern.compile("^/\\*\\s*(.*?)\\s*\\*/", Pattern.DOTALL)
-        val matcher = pattern.matcher(text)
-
-        if (matcher.find()) {
-            val propertiesText = matcher.group(1)
-            val lines =
-                propertiesText!!.split("\\s*\\n\\s*".toRegex()).dropLastWhile { it.isEmpty() }
-                    .toTypedArray()
-
-            for (line in lines) {
-                val keyValue =
-                    line.split("\\s*=\\s*".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-                val skey = keyValue[0].trim()
-                val value =
-                    keyValue[1].trim().replace("^\"|\"$".toRegex(), "") // Remove quotes, if any
-                properties[skey] = value
-            }
+        if (checkKey != null && !prefs.getBoolean(checkKey, false)) return Properties()
+        val text = prefs.getString(key, "").orEmpty()
+        return if (key == "custom_css") {
+            ThemeProperties.parse(prefs.getString("css_theme", "").orEmpty(), text)
+        } else {
+            ThemeProperties.parse(text)
         }
-
-        return properties
     }
 
     fun tryParseInt(wallpaperAlpha: String?, i: Int): Int {
@@ -359,14 +344,20 @@ object Utils {
     }
 
     fun getMyNumber(): String {
-        val dataDir = getAccountDataDir()
+        val prefs = WppCore.getMainPrefs()
+        prefs.getString("registration_jid", null)
+            ?.substringBefore('@')
+            ?.takeIf { it.isNotBlank() }
+            ?.let { return it }
+        val cc = prefs.getString("cc", null).orEmpty()
+        val ph = prefs.getString("ph", null).orEmpty()
+        if (cc.isNotEmpty() && ph.isNotEmpty()) return cc + ph
         return CDSharedPreferences(
             File(
-                dataDir,
-                "shared_prefs/${FeatureLoader.mApp!!.packageName}_preferences_light.xml"
+                getAccountDataDir(),
+                "shared_prefs/${FeatureLoader.mApp!!.packageName}_preferences.xml"
             )
-        )
-            .getString("ph", "")!!
+        ).getString("my_number", "") ?: ""
     }
 
 

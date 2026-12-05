@@ -569,4 +569,19 @@
     <string name="status_expiration_time">وقت انتهاء الحالة</string>
     <string name="status_expiration_time_sum">يعرض في عارض الحالة الوقت المتبقي قبل انتهاء كل حالة</string>
     <string name="status_expires_in">تنتهي خلال %1$s</string>
+    <string name="bottom_bar_mode">وضع تسمية الشريط السفلي</string>
+    <string name="bottom_bar_mode_sum">اختر كيفية عرض التسميات في شريط التنقل السفلي</string>
+    <string name="bottom_bar_mode_default">افتراضي واتساب</string>
+    <string name="bottom_bar_mode_auto">تلقائي</string>
+    <string name="bottom_bar_mode_selected">المحدد فقط</string>
+    <string name="bottom_bar_mode_labeled">مع التسميات</string>
+    <string name="bottom_bar_mode_unlabeled">بدون تسميات</string>
+    <string name="jump_first_message_scroll_button">فوق زر التمرير إلى الأسفل</string>
+    <string name="hide_launcher_icon">إخفاء أيقونة WAE</string>
+    <string name="hide_launcher_icon_sum">إخفاء أيقونة تطبيق WAE من مشغل التطبيقات</string>
+    <string name="hide_launcher_icon_dialog_title">إخفاء الأيقونة</string>
+    <string name="hide_launcher_icon_dialog_msg">إذا قمت بإخفاء أيقونة التطبيق، يمكنك فقط فتحه من قائمة إعدادات WhatsApp أو من مدير LSPosed/Vector.\n\nتم تمكين اختصار قائمة WhatsApp تلقائيًا.</string>
+    <string name="toastdeleted_sources">إظهار الإشعار لـ</string>
+    <string name="toastdeleted_sources_sum">اختر المحادثات التي يظهر فيها إشعار حذف الرسالة</string>
+    <string name="private_chats">المحادثات الخاصة</string>
 </resources>

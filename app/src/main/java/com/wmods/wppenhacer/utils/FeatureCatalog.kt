@@ -347,6 +347,20 @@ object FeatureCatalog {
             "notification"
         )
         add(
+            catalog,
+            context,
+            "toastdeleted_sources",
+            R.string.toastdeleted_sources,
+            R.string.toastdeleted_sources_sum,
+            SearchableFeature.Category.GENERAL_CONVERSATION,
+            general,
+            "conversation",
+            "toast",
+            "deleted",
+            "groups",
+            "status"
+        )
+        add(
             catalog, context, "toast_viewed_message", R.string.toast_on_viewed_message,
             R.string.toast_on_viewed_message_sum, SearchableFeature.Category.GENERAL_CONVERSATION,
             general, "conversation", "toast", "viewed", "read", "notification"
@@ -1068,6 +1082,11 @@ object FeatureCatalog {
             catalog, context, "native_floating_navigation", R.string.native_floating_navigation,
             R.string.native_floating_navigation_sum, category, fragment, null,
             "navigation", "bottom", "bar", "floating", "native"
+        )
+        add(
+            catalog, context, "bottom_bar_mode", R.string.bottom_bar_mode,
+            R.string.bottom_bar_mode_sum, category, fragment, null,
+            "navigation", "bottom", "bar", "label", "labels"
         )
         add(
             catalog, context, "novaconfig", R.string.novaconfig, R.string.novaconfig_sum,

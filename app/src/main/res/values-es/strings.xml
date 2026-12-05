@@ -569,4 +569,19 @@
     <string name="status_expiration_time">Tiempo de expiración del estado</string>
     <string name="status_expiration_time_sum">Muestra en el visor de estados cuánto tiempo le queda a cada estado antes de expirar</string>
     <string name="status_expires_in">expira en %1$s</string>
+    <string name="bottom_bar_mode">Modo de etiqueta en la barra inferior</string>
+    <string name="bottom_bar_mode_sum">Elige cómo se muestran las etiquetas en la barra de navegación inferior.</string>
+    <string name="bottom_bar_mode_default">Predeterminado de WhatsApp</string>
+    <string name="bottom_bar_mode_auto">Automático</string>
+    <string name="bottom_bar_mode_selected">Seleccionado</string>
+    <string name="bottom_bar_mode_labeled">Etiquetado</string>
+    <string name="bottom_bar_mode_unlabeled">Sin etiquetar</string>
+    <string name="jump_first_message_scroll_button">Encima del botón de desplazarse al final</string>
+    <string name="hide_launcher_icon">Ocultar icono de WAE</string>
+    <string name="hide_launcher_icon_sum">Ocultar el icono de la aplicación WAE del lanzador</string>
+    <string name="hide_launcher_icon_dialog_title">Ocultar icono</string>
+    <string name="hide_launcher_icon_dialog_msg">Si ocultas el icono de la aplicación, solo podrás abrirla desde el menú de ajustes de WhatsApp o desde el gestor LSPosed/Vector.\n\nEl acceso directo al menú de WhatsApp se ha activado automáticamente.</string>
+    <string name="toastdeleted_sources">Mostrar el aviso para</string>
+    <string name="toastdeleted_sources_sum">Elige en qué chats se muestra el aviso de mensaje eliminado</string>
+    <string name="private_chats">Chats privados</string>
 </resources>

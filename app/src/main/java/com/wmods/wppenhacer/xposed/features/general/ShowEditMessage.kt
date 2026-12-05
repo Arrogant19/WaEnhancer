@@ -24,6 +24,7 @@ import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.getMethodDescriptor
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadCallerMessageEditMethod
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadGetEditMessageMethod
 import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadMessageEditMethod
+import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadMessageEditTimestampField
 import com.wmods.wppenhacer.xposed.features.listeners.ConversationItemListener
 import com.wmods.wppenhacer.xposed.features.listeners.ConversationItemListener.OnConversationItemListener
 import com.wmods.wppenhacer.xposed.utils.DesignUtils
@@ -45,10 +46,12 @@ class ShowEditMessage(loader: ClassLoader, preferences: SharedPreferences) :
         val getEditMessage = loadGetEditMessageMethod(classLoader)
         logDebug(getMethodDescriptor(getEditMessage))
 
+        val editTimestampField = loadMessageEditTimestampField(classLoader)
+
         onMessageEdit.hook {
             before {
                 val invoked = callerMessageEditMethod.invoke(null, args[0])
-                val timestamp = ReflectionUtils.getLongField(invoked, "A00")
+                val timestamp = editTimestampField.getLong(invoked)
                 val fMessage = FMessageWpp(args[0])
                 val id = fMessage.rowId
                 var newMessage = fMessage.messageStr
@@ -77,14 +80,9 @@ class ShowEditMessage(loader: ClassLoader, preferences: SharedPreferences) :
 
         val strEmoji = "\uD83D\uDCDD"
 
-        ConversationItemListener.conversationListeners.add(
-            object : OnConversationItemListener() {
-                override fun onItemBind(
-                    fMessage: FMessageWpp,
-                    view: ViewGroup,
-                    position: Int,
-                    convertView: View?
-                ) {
+        ConversationItemListener.addListener(
+            object : OnConversationItemListener {
+                override fun onItemBind(fMessage: FMessageWpp, view: ViewGroup) {
                     val textView =
                         view.findViewById<View?>(Utils.getID("edit_label", "id")) as TextView?
                     if (textView != null) {

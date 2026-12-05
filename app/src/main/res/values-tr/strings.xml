@@ -569,4 +569,19 @@
     <string name="status_expiration_time">Durum sona erme süresi</string>
     <string name="status_expiration_time_sum">Durum görüntüleyicide her durumun sona ermesine ne kadar kaldığını gösterir</string>
     <string name="status_expires_in">%1$s sonra sona erer</string>
+    <string name="bottom_bar_mode">Alt çubuk etiket modu</string>
+    <string name="bottom_bar_mode_sum">Alt gezinme çubuğunda etiketlerin nasıl gösterileceğini seçin</string>
+    <string name="bottom_bar_mode_default">WhatsApp varsayılanı</string>
+    <string name="bottom_bar_mode_auto">Otomatik</string>
+    <string name="bottom_bar_mode_selected">Seçili</string>
+    <string name="bottom_bar_mode_labeled">Etiketli</string>
+    <string name="bottom_bar_mode_unlabeled">Etiketsiz</string>
+    <string name="jump_first_message_scroll_button">Aşağı kaydırma düğmesinin üstünde</string>
+    <string name="hide_launcher_icon">WAE Simgesini Gizle</string>
+    <string name="hide_launcher_icon_sum">WAE uygulama simgesini başlatıcıdan gizle</string>
+    <string name="hide_launcher_icon_dialog_title">Simgeyi Gizle</string>
+    <string name="hide_launcher_icon_dialog_msg">Uygulama simgesini gizlerseniz, uygulamayı yalnızca WhatsApp ayarlar menüsünden veya LSPosed/Vector yöneticisinden açabilirsiniz.\n\nWhatsApp menü kısayolu otomatik olarak etkinleştirildi.</string>
+    <string name="toastdeleted_sources">Bildirimi şunlar için göster</string>
+    <string name="toastdeleted_sources_sum">Silinen mesaj bildiriminin hangi sohbetlerde gösterileceğini seçin</string>
+    <string name="private_chats">Özel sohbetler</string>
 </resources>

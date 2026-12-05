@@ -571,4 +571,19 @@
     <string name="status_expiration_time">זמן תפוגת הסטטוס</string>
     <string name="status_expiration_time_sum">מציג בצופה הסטטוסים כמה זמן נותר לכל סטטוס לפני שהוא פג</string>
     <string name="status_expires_in">פג בעוד %1$s</string>
+    <string name="bottom_bar_mode">מצב תווית בסרגל התחתון</string>
+    <string name="bottom_bar_mode_sum">בחר כיצד תוויות יוצגו בסרגל הניווט התחתון</string>
+    <string name="bottom_bar_mode_default">ברירת המחדל של WhatsApp</string>
+    <string name="bottom_bar_mode_auto">אוטומטי</string>
+    <string name="bottom_bar_mode_selected">נבחר</string>
+    <string name="bottom_bar_mode_labeled">מתויג</string>
+    <string name="bottom_bar_mode_unlabeled">ללא תווית</string>
+    <string name="jump_first_message_scroll_button">מעל לחצן הגלילה למטה</string>
+    <string name="hide_launcher_icon">הסתרת סמל WAE</string>
+    <string name="hide_launcher_icon_sum">הסתרת סמל אפליקציית WAE ממסך הבית</string>
+    <string name="hide_launcher_icon_dialog_title">הסתרת סמל</string>
+    <string name="hide_launcher_icon_dialog_msg">אם תסתיר את סמל האפליקציה, תוכל לפתוח אותה רק מתפריט ההגדרות של WhatsApp או ממנהל LSPosed/Vector.\n\nקיצור הדרך לתפריט WhatsApp הופעל באופן אוטומטי.</string>
+    <string name="toastdeleted_sources">הצג את ההודעה עבור</string>
+    <string name="toastdeleted_sources_sum">בחר באילו צ\'אטים תוצג ההודעה על מחיקת הודעה</string>
+    <string name="private_chats">צ\'אטים פרטיים</string>
 </resources>
