@@ -192,11 +192,16 @@ class CustomThemeV2(loader: ClassLoader, preferences: SharedPreferences) :
         }.onFailure { logDebug("Theme schemes not found", it) }.getOrNull() ?: return
         val defaultScheme = Unobfuscator.loadDefaultThemeSchemeField(classLoader)
             .apply { isAccessible = true }
+        val schemeType = selectedScheme.returnType
+        val lazyValue = defaultScheme.type.takeUnless { schemeType.isAssignableFrom(it) }
+            ?.getMethod("getValue")
 
         selectedScheme.hook {
             before {
                 if (!isCustomColorsEnabled()) return@before
-                val default = defaultScheme.get(args[0]) ?: return@before
+                val holder = defaultScheme.get(args[0]) ?: return@before
+                val default = (lazyValue?.invoke(holder) ?: holder)
+                    .takeIf { schemeType.isInstance(it) } ?: return@before
                 result = default
             }
         }
