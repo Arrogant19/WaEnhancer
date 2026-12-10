@@ -584,4 +584,13 @@
     <string name="toastdeleted_sources">إظهار الإشعار لـ</string>
     <string name="toastdeleted_sources_sum">اختر المحادثات التي يظهر فيها إشعار حذف الرسالة</string>
     <string name="private_chats">المحادثات الخاصة</string>
+    <string name="tick_receipt_info">علامات قابلة للنقر</string>
+    <string name="tick_receipt_info_sum">انقر على علامات الرسالة المرسلة لمعرفة وقت تسليمها وقراءتها</string>
+    <string name="receipt_delivered">تم التسليم: %s</string>
+    <string name="receipt_read">تمت القراءة: %s</string>
+    <string name="receipt_played">تم التشغيل: %s</string>
+    <string name="receipt_not_available">لا توجد معلومات تسليم بعد</string>
+    <string name="receipt_time_ago">منذ %s</string>
+    <string name="download_cover_photo_question">هل تريد تنزيل صورة الغلاف؟</string>
+    <string name="cover_photo_original_unavailable">الصورة الأصلية غير متاحة، يتم حفظ الصورة المعروضة</string>
 </resources>

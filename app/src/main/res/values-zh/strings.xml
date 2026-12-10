@@ -581,4 +581,13 @@
     <string name="toastdeleted_sources">显示提示的范围</string>
     <string name="toastdeleted_sources_sum">选择在哪些聊天中显示消息删除提示</string>
     <string name="private_chats">私聊</string>
+    <string name="tick_receipt_info">可点击的勾号</string>
+    <string name="tick_receipt_info_sum">点击已发送消息的勾号，查看送达和已读时间</string>
+    <string name="receipt_delivered">已送达：%s</string>
+    <string name="receipt_read">已读：%s</string>
+    <string name="receipt_played">已播放：%s</string>
+    <string name="receipt_not_available">暂无送达信息</string>
+    <string name="receipt_time_ago">%s前</string>
+    <string name="download_cover_photo_question">下载封面照片？</string>
+    <string name="cover_photo_original_unavailable">原图不可用，正在保存显示的图片</string>
 </resources>

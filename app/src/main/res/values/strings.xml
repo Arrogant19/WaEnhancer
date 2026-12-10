@@ -662,4 +662,13 @@
     <string name="toastdeleted_sources">Show the toast for</string>
     <string name="toastdeleted_sources_sum">Choose which chats show the deleted message toast</string>
     <string name="private_chats">Private chats</string>
+    <string name="tick_receipt_info">Clickable ticks</string>
+    <string name="tick_receipt_info_sum">Tap the ticks of a sent message to see when it was delivered and read</string>
+    <string name="receipt_delivered">Delivered: %s</string>
+    <string name="receipt_read">Read: %s</string>
+    <string name="receipt_played">Played: %s</string>
+    <string name="receipt_not_available">No delivery info yet</string>
+    <string name="receipt_time_ago">%s ago</string>
+    <string name="download_cover_photo_question">Download the cover photo?</string>
+    <string name="cover_photo_original_unavailable">Original not available, saving the image shown</string>
 </resources>

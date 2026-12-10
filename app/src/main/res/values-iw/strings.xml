@@ -586,4 +586,13 @@
     <string name="toastdeleted_sources">הצג את ההודעה עבור</string>
     <string name="toastdeleted_sources_sum">בחר באילו צ\'אטים תוצג ההודעה על מחיקת הודעה</string>
     <string name="private_chats">צ\'אטים פרטיים</string>
+    <string name="tick_receipt_info">וי לחיץ</string>
+    <string name="tick_receipt_info_sum">הקש על סימני הווי של הודעה שנשלחה כדי לראות מתי נמסרה ונקראה</string>
+    <string name="receipt_delivered">נמסרה: %s</string>
+    <string name="receipt_read">נקראה: %s</string>
+    <string name="receipt_played">הושמעה: %s</string>
+    <string name="receipt_not_available">אין עדיין מידע על מסירה</string>
+    <string name="receipt_time_ago">לפני %s</string>
+    <string name="download_cover_photo_question">להוריד את תמונת השער?</string>
+    <string name="cover_photo_original_unavailable">המקור אינו זמין, שומר את התמונה המוצגת</string>
 </resources>

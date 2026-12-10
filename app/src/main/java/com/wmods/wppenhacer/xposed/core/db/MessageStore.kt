@@ -632,4 +632,25 @@ class MessageStore private constructor() {
     }
 
     data class MessageInfo(val rowId: Long, val sortId: Long, val chatRowId: Long)
+
+    data class ReceiptInfo(val delivered: Long, val read: Long, val played: Long)
+
+    fun getReceiptsByRowId(rowId: Long): List<ReceiptInfo> {
+        val db = getDatabase() ?: return emptyList()
+        val receipts = ArrayList<ReceiptInfo>()
+        try {
+            db.rawQuery(
+                "SELECT receipt_timestamp, read_timestamp, played_timestamp " +
+                        "FROM receipt_user WHERE message_row_id=?",
+                arrayOf(rowId.toString())
+            ).use { cursor ->
+                while (cursor.moveToNext()) {
+                    receipts += ReceiptInfo(cursor.getLong(0), cursor.getLong(1), cursor.getLong(2))
+                }
+            }
+        } catch (e: Exception) {
+            YukiLog.log(e)
+        }
+        return receipts
+    }
 }

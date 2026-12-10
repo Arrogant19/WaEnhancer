@@ -584,4 +584,13 @@
     <string name="toastdeleted_sources">Afficher le toast pour</string>
     <string name="toastdeleted_sources_sum">Choisissez les discussions pour lesquelles le toast de message supprimé s\'affiche</string>
     <string name="private_chats">Discussions privées</string>
+    <string name="tick_receipt_info">Coches cliquables</string>
+    <string name="tick_receipt_info_sum">Touchez les coches d\'un message envoyé pour voir quand il a été distribué et lu</string>
+    <string name="receipt_delivered">Distribué : %s</string>
+    <string name="receipt_read">Lu : %s</string>
+    <string name="receipt_played">Écouté : %s</string>
+    <string name="receipt_not_available">Aucune information de distribution pour l\'instant</string>
+    <string name="receipt_time_ago">il y a %s</string>
+    <string name="download_cover_photo_question">Télécharger la photo de couverture ?</string>
+    <string name="cover_photo_original_unavailable">Original indisponible, enregistrement de l\'image affichée</string>
 </resources>

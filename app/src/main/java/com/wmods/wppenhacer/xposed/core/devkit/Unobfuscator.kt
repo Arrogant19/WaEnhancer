@@ -3272,6 +3272,24 @@ object Unobfuscator {
     }
 
     @JvmStatic
+    fun loadViewCoverPhotoCreateMethod(classLoader: ClassLoader): Method? {
+        return UnobfuscatorCache.getInstance().getMethodOrNull(classLoader) {
+            findFirstMethodUsingStrings(
+                classLoader,
+                StringMatchType.Equals,
+                "ViewCoverPhotoActivity/onCreate missing or invalid jid; finishing"
+            )
+        }
+    }
+
+    @JvmStatic
+    fun loadGetCoverPhotoFileMethod(classLoader: ClassLoader): Method? {
+        return UnobfuscatorCache.getInstance().getMethodOrNull(classLoader) {
+            findFirstMethodUsingStrings(classLoader, StringMatchType.Equals, "me_cover_photo.jpg")
+        }
+    }
+
+    @JvmStatic
     fun loadUpdateMissedCallNotificationMethod(classLoader: ClassLoader): Method? {
         return runCatching {
             UnobfuscatorCache.getInstance().getMethod(classLoader) {
