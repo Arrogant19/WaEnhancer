@@ -21,6 +21,7 @@ import com.wmods.wppenhacer.xposed.features.general.CallType
 import com.wmods.wppenhacer.xposed.features.general.CaptureDevice
 import com.wmods.wppenhacer.xposed.features.general.ChatLimit
 import com.wmods.wppenhacer.xposed.features.general.DeleteStatus
+import com.wmods.wppenhacer.xposed.features.general.DeletedBackupViewer
 import com.wmods.wppenhacer.xposed.features.general.DeletedMessageCapture
 import com.wmods.wppenhacer.xposed.features.general.NewChat
 import com.wmods.wppenhacer.xposed.features.general.Others
@@ -53,7 +54,6 @@ import com.wmods.wppenhacer.xposed.features.others.ChatFilters
 import com.wmods.wppenhacer.xposed.features.others.CopySelectionMessage
 import com.wmods.wppenhacer.xposed.features.others.CopyStatus
 import com.wmods.wppenhacer.xposed.features.others.DebugFeature
-import com.wmods.wppenhacer.xposed.features.others.DeletedBackupViewer
 import com.wmods.wppenhacer.xposed.features.others.GoogleTranslate
 import com.wmods.wppenhacer.xposed.features.others.GroupAdmin
 import com.wmods.wppenhacer.xposed.features.others.JumpFirstMessage
