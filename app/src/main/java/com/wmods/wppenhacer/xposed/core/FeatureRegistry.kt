@@ -53,6 +53,7 @@ import com.wmods.wppenhacer.xposed.features.others.ChatFilters
 import com.wmods.wppenhacer.xposed.features.others.CopySelectionMessage
 import com.wmods.wppenhacer.xposed.features.others.CopyStatus
 import com.wmods.wppenhacer.xposed.features.others.DebugFeature
+import com.wmods.wppenhacer.xposed.features.others.DeletedBackupViewer
 import com.wmods.wppenhacer.xposed.features.others.GoogleTranslate
 import com.wmods.wppenhacer.xposed.features.others.GroupAdmin
 import com.wmods.wppenhacer.xposed.features.others.JumpFirstMessage
@@ -122,6 +123,7 @@ internal object FeatureRegistry {
         Tasker::class.java,
         DeleteStatus::class.java,
         DeletedMessageCapture::class.java,
+        DeletedBackupViewer::class.java,
         DownloadViewOnce::class.java,
         Channels::class.java,
         DownloadProfile::class.java,
