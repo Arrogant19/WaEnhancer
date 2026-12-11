@@ -584,4 +584,13 @@
     <string name="toastdeleted_sources">Bildirimi şunlar için göster</string>
     <string name="toastdeleted_sources_sum">Silinen mesaj bildiriminin hangi sohbetlerde gösterileceğini seçin</string>
     <string name="private_chats">Özel sohbetler</string>
+    <string name="tick_receipt_info">Tıklanabilir tikler</string>
+    <string name="tick_receipt_info_sum">Gönderilen bir mesajın tiklerine dokunarak ne zaman iletildiğini ve okunduğunu görün</string>
+    <string name="receipt_delivered">İletildi: %s</string>
+    <string name="receipt_read">Okundu: %s</string>
+    <string name="receipt_played">Oynatıldı: %s</string>
+    <string name="receipt_not_available">Henüz iletim bilgisi yok</string>
+    <string name="receipt_time_ago">%s önce</string>
+    <string name="download_cover_photo_question">Kapak fotoğrafı indirilsin mi?</string>
+    <string name="cover_photo_original_unavailable">Orijinal mevcut değil, gösterilen görüntü kaydediliyor</string>
 </resources>

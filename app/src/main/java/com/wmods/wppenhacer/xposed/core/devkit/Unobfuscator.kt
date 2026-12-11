@@ -985,6 +985,19 @@ object Unobfuscator {
             }.firstOrNull {
                 it.paramTypeNames.firstOrNull() == it.className && it.returnTypeName != "void"
             }?.getMethodInstance(classLoader)
+                ?: bridge.findMethod {
+                    matcher {
+                        paramCount = 0
+                        usingStrings("selected_scheme_id")
+                    }
+                }.filter { it.returnTypeName != "void" }.firstNotNullOfOrNull { reader ->
+                    reader.callers.firstOrNull {
+                        it.isMethod && it.className == reader.className &&
+                                Modifier.isStatic(it.modifiers) &&
+                                it.paramTypeNames == listOf(reader.className) &&
+                                it.returnTypeName == reader.returnTypeName
+                    }
+                }?.getMethodInstance(classLoader)
                 ?: throw NoSuchMethodException("Selected theme scheme method not found")
         }
     }
@@ -996,12 +1009,19 @@ object Unobfuscator {
             val method = loadSelectedThemeSchemeMethod(classLoader)
             val methodData = bridge.getMethodData(DexSignUtil.getMethodDescriptor(method))
                 ?: throw NoSuchFieldException("Selected theme scheme method data not found")
-            val schemeFields = methodData.usingFields.filter {
-                it.field.declaredClassName == method.declaringClass.name &&
-                        it.field.typeName == method.returnType.name
+            val ownFields = methodData.usingFields.filter {
+                it.field.declaredClassName == method.declaringClass.name
             }
-            val written = schemeFields.filter { it.usingType.isWrite() }.map { it.field.name }.toSet()
-            schemeFields.firstOrNull { it.field.name !in written }?.field?.getFieldInstance(classLoader)
+            val written = ownFields.filter { it.usingType.isWrite() }.map { it.field.name }.toSet()
+            val readOnly = ownFields.filter { it.field.name !in written }
+            readOnly.firstOrNull { it.field.typeName == method.returnType.name }
+                ?.field?.getFieldInstance(classLoader)
+                ?: readOnly.asSequence()
+                    .map { it.field.getFieldInstance(classLoader) }
+                    .firstOrNull { field ->
+                        field.type.isInterface &&
+                                field.type.methods.any { it.name == "getValue" && it.parameterCount == 0 }
+                    }
                 ?: throw NoSuchFieldException("Default theme scheme field not found")
         }
     }
@@ -3252,6 +3272,24 @@ object Unobfuscator {
     }
 
     @JvmStatic
+    fun loadViewCoverPhotoCreateMethod(classLoader: ClassLoader): Method? {
+        return UnobfuscatorCache.getInstance().getMethodOrNull(classLoader) {
+            findFirstMethodUsingStrings(
+                classLoader,
+                StringMatchType.Equals,
+                "ViewCoverPhotoActivity/onCreate missing or invalid jid; finishing"
+            )
+        }
+    }
+
+    @JvmStatic
+    fun loadGetCoverPhotoFileMethod(classLoader: ClassLoader): Method? {
+        return UnobfuscatorCache.getInstance().getMethodOrNull(classLoader) {
+            findFirstMethodUsingStrings(classLoader, StringMatchType.Equals, "me_cover_photo.jpg")
+        }
+    }
+
+    @JvmStatic
     fun loadUpdateMissedCallNotificationMethod(classLoader: ClassLoader): Method? {
         return runCatching {
             UnobfuscatorCache.getInstance().getMethod(classLoader) {
@@ -3263,8 +3301,27 @@ object Unobfuscator {
                         usingStrings("missedcallnotification/update count: ")
                     }
                 }.singleOrNull()?.getMethodInstance(classLoader)
+                    ?: findScheduleMissedCallNotificationMethod(classLoader)
             }
         }.getOrNull()
+    }
+
+    private fun findScheduleMissedCallNotificationMethod(classLoader: ClassLoader): Method? {
+        val addMethod = bridge.findMethod {
+            matcher {
+                returnType(Void.TYPE)
+                paramTypes(null, Boolean::class.java.name)
+                usingStrings("first_missed_call", "missedCalls")
+            }
+        }.singleOrNull() ?: return null
+        return addMethod.invokes.singleOrNull {
+            it.isMethod &&
+                    it.declaredClassName == addMethod.declaredClassName &&
+                    it.name != addMethod.name &&
+                    !Modifier.isStatic(it.modifiers) &&
+                    it.returnTypeName == Void.TYPE.name &&
+                    it.paramTypeNames == addMethod.paramTypeNames
+        }?.getMethodInstance(classLoader)
     }
 
     @Throws(Exception::class)

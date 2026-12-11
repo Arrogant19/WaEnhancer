@@ -653,4 +653,13 @@
     <string name="toastdeleted_sources">Mostra il toast per</string>
     <string name="toastdeleted_sources_sum">Scegli in quali chat mostrare il toast del messaggio eliminato</string>
     <string name="private_chats">Chat private</string>
+    <string name="tick_receipt_info">Spunte cliccabili</string>
+    <string name="tick_receipt_info_sum">Tocca le spunte di un messaggio inviato per vedere quando è stato consegnato e letto</string>
+    <string name="receipt_delivered">Consegnato: %s</string>
+    <string name="receipt_read">Letto: %s</string>
+    <string name="receipt_played">Riprodotto: %s</string>
+    <string name="receipt_not_available">Nessuna informazione di consegna</string>
+    <string name="receipt_time_ago">%s fa</string>
+    <string name="download_cover_photo_question">Scaricare la foto di copertina?</string>
+    <string name="cover_photo_original_unavailable">Originale non disponibile, viene salvata l\'immagine mostrata</string>
 </resources>

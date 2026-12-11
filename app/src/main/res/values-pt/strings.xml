@@ -593,4 +593,13 @@
     <string name="toastdeleted_sources">Mostrar o aviso para</string>
     <string name="toastdeleted_sources_sum">Escolha em quais conversas o aviso de mensagem apagada aparece</string>
     <string name="private_chats">Conversas privadas</string>
+    <string name="tick_receipt_info">Ticks clicáveis</string>
+    <string name="tick_receipt_info_sum">Toque nos ticks de uma mensagem enviada para ver quando ela foi entregue e visualizada</string>
+    <string name="receipt_delivered">Entregue: %s</string>
+    <string name="receipt_read">Visualizada: %s</string>
+    <string name="receipt_played">Reproduzida: %s</string>
+    <string name="receipt_not_available">Ainda sem informação de entrega</string>
+    <string name="receipt_time_ago">há %s</string>
+    <string name="download_cover_photo_question">Baixar a foto de capa?</string>
+    <string name="cover_photo_original_unavailable">Original indisponível, salvando a imagem exibida</string>
 </resources>

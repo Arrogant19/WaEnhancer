@@ -584,4 +584,13 @@
     <string name="toastdeleted_sources">Показывать уведомление для</string>
     <string name="toastdeleted_sources_sum">Выберите, в каких чатах показывать уведомление об удалённом сообщении</string>
     <string name="private_chats">Личные чаты</string>
+    <string name="tick_receipt_info">Кликабельные галочки</string>
+    <string name="tick_receipt_info_sum">Нажмите на галочки отправленного сообщения, чтобы узнать, когда оно было доставлено и прочитано</string>
+    <string name="receipt_delivered">Доставлено: %s</string>
+    <string name="receipt_read">Прочитано: %s</string>
+    <string name="receipt_played">Прослушано: %s</string>
+    <string name="receipt_not_available">Пока нет информации о доставке</string>
+    <string name="receipt_time_ago">%s назад</string>
+    <string name="download_cover_photo_question">Скачать обложку?</string>
+    <string name="cover_photo_original_unavailable">Оригинал недоступен, сохраняется показанное изображение</string>
 </resources>
